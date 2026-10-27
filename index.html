@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Faustão Lanches - Delivery</title>
+    
+    <link rel="icon" href="assets/faustao_logo.webp" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Overlays -->
+    <div class="overlay-carrinho" id="overlay-carrinho"></div>
+    <div class="overlay-modal" id="overlay-modal"></div> <!-- Nova overlay para o Modal -->
+
+    <!-- Modal do Produto (Oculto por padrão) -->
+    <div class="modal-produto" id="modal-produto">
+        <button class="fechar-modal" id="btn-fechar-modal" aria-label="Fechar">&times;</button>
+        
+        <div class="modal-content-scroll">
+            <img id="modal-img" src="" alt="Imagem do Produto" onerror="this.src='https://placehold.co/400x250/eaeaea/a0a0a0?text=Sem+Foto';">
+            
+            <div class="modal-header">
+                <h2 id="modal-titulo">Nome do Produto</h2>
+                <p id="modal-descricao">Descrição detalhada do produto vai aqui.</p>
+                <span id="modal-preco-base" style="display: none;"></span>
+            </div>
+
+            <!-- Formulário de opções e adicionais injetado via JS -->
+            <div class="modal-body" id="modal-opcoes"></div>
+        </div>
+
+        <div class="modal-footer">
+            <div class="modal-qtd-controle">
+                <button id="btn-modal-menos"><i class="fas fa-minus"></i></button>
+                <span id="modal-qtd">1</span>
+                <button id="btn-modal-mais"><i class="fas fa-plus"></i></button>
+            </div>
+            <button id="btn-modal-adicionar">
+                Adicionar <span id="modal-preco-total">R$ 0,00</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header class="app-header">
+        <img src="assets/faustao_logo.webp" alt="Faustão Lanches Logo" onerror="this.src='https://placehold.co/150x150/FFC107/1A1A1A?text=FL';">
+        <div class="info">
+            <h1>Faustão Lanches</h1>
+            <p>O melhor lanche da região</p>
+        </div>
+    </header>
+
+    <!-- Categorias -->
+    <nav class="menu-categorias-scroll" id="menu-categorias">
+        <a href="#hamburgueres">Hambúrgueres</a>
+        <a href="#lanches-especiais">Lanches Especiais</a>
+        <a href="#porcoes">Porções</a>
+        <a href="#bebidas">Bebidas</a>
+    </nav>
+
+    <!-- Lista de Produtos (Cards simplificados) -->
+    <main id="produtos-container"></main>
+
+    <!-- Barra Inferior do Carrinho -->
+    <div class="bottom-cart-bar" id="bottom-cart-bar">
+        <div class="cart-info-bottom">
+            <div class="cart-qtd-badge" id="bottom-cart-qtd">0</div>
+            <div class="cart-total-bottom" id="bottom-cart-total">R$ 0,00</div>
+        </div>
+        <div class="cart-view-text">Ver sacola <i class="fas fa-chevron-right"></i></div>
+    </div>
+
+    <!-- Carrinho / Bottom Sheet -->
+    <aside id="carrinho" aria-label="Sacola de Compras">
+        <div class="header-carrinho">
+            <h3>Sua Sacola</h3>
+            <button class="btn-fechar-carrinho" id="btn-fechar-carrinho">&times;</button>
+        </div>
+        
+        <ul id="lista-carrinho"></ul>
+
+        <div class="dados-entrega-form">
+            <h3>Dados do Pedido</h3>
+            <div class="grupo-form"><label>Seu Nome</label><input type="text" id="cliente-nome" placeholder="Nome Completo"></div>
+            <div class="grupo-form"><label>Telefone (WhatsApp)</label><input type="tel" id="cliente-telefone" placeholder="(24) 99999-9999"></div>
+            
+            <label class="retirada-box"><input type="checkbox" id="retirada-local">Vou retirar no balcão</label>
+
+            <div id="endereco-grupo-container">
+                <div class="grupo-form" id="bairro-grupo-container">
+                    <label>Bairro</label>
+                    <select id="bairro-entrega"><option value="">Selecione o bairro</option></select>
+                </div>
+                <div class="grupo-form"><label>Endereço Completo</label><textarea id="endereco-entrega" placeholder="Rua, Número, Complemento" rows="2"></textarea></div>
+            </div>
+
+            <div class="grupo-form">
+                <label>Forma de Pagamento</label>
+                <select id="forma-pagamento">
+                    <option value="">Selecione...</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão de Débito">Cartão de Débito</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                </select>
+            </div>
+            <div class="grupo-form" id="troco-para-grupo" style="display: none;"><label>Troco para quanto?</label><input type="text" id="troco-para" placeholder="Ex: 50"></div>
+        </div>
+
+        <div class="resumo-valores">
+            <p>Subtotal <span id="total-itens-carrinho-display">R$ 0,00</span></p>
+            <p>Taxa de entrega <span id="taxa-entrega-carrinho">R$ 0,00</span></p>
+            <p id="total-carrinho" class="total-destaque">Total R$ 0,00</p>
+        </div>
+
+        <div class="acoes-carrinho">
+            <a id="btn-pagar-pix" href="pix.html" class="btn-acao btn-pix" style="display: none;" target="_blank">Pagar com PIX</a>
+            <button id="finalizar-pedido" class="btn-acao btn-principal">Fazer Pedido via WhatsApp</button>
+            <button id="limpar-carrinho-btn" class="btn-acao btn-secundario">Esvaziar Sacola</button>
+        </div>
+    </aside>
+
+    <a href="https://wa.me/5524998706460" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- Rodapé -->
+    <footer class="site-footer">
+        <p>Faustão Lanches © 2024</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

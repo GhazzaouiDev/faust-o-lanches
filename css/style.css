@@ -1,0 +1,782 @@
+/* ==========================================================================
+   1. RESET E VARIÁVEIS GLOBAIS
+   ========================================================================== */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    font-family: 'Inter', sans-serif; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+html { 
+    scroll-behavior: smooth; 
+}
+
+:root {
+    --cor-primaria: #E53935; /* Vermelho principal da marca */
+    --cor-secundaria: #FFC107; /* Amarelo da marca */
+    --cor-fundo: #f0f2f5; /* Fundo mais cinza para destacar os cards brancos */
+    --cor-card: #ffffff; /* Fundo branco para os cards e modais */
+    --cor-texto: #2d2d2d; /* Cor principal do texto */
+    --cor-texto-mutado: #717171; /* Cor para descrições e textos secundários */
+    --cor-borda: #eaeaea; /* Bordas suaves */
+    --cor-whatsapp: #25D366; /* Verde do WhatsApp */
+    --cor-pix: #32bcad; /* Azul esverdeado do PIX */
+}
+
+body { 
+    background-color: var(--cor-fundo); 
+    color: var(--cor-texto); 
+    padding-bottom: 90px; 
+}
+
+/* ==========================================================================
+   2. CABEÇALHO (HEADER) - Rola com a página
+   ========================================================================== */
+.app-header { 
+    background: var(--cor-card); 
+    padding: 15px 20px; 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    position: relative; 
+    z-index: 90; 
+}
+
+.app-header img { 
+    width: 45px; 
+    height: 45px; 
+    border-radius: 10px; 
+    object-fit: cover; 
+}
+
+.app-header .info h1 { 
+    font-size: 1.1rem; 
+    font-weight: 700; 
+}
+
+.app-header .info p { 
+    font-size: 0.85rem; 
+    color: var(--cor-texto-mutado); 
+}
+
+/* ==========================================================================
+   3. NAVEGAÇÃO DE CATEGORIAS (PILLS) - Fixo no topo
+   ========================================================================== */
+.menu-categorias-scroll { 
+    display: flex; 
+    gap: 12px; 
+    overflow-x: auto; 
+    padding: 15px 20px; 
+    background: var(--cor-fundo); 
+    scrollbar-width: none; /* Esconde scrollbar Firefox */
+    -webkit-overflow-scrolling: touch; 
+    
+    /* Fixo no topo */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 6px -6px rgba(0,0,0,0.1); 
+}
+
+.menu-categorias-scroll::-webkit-scrollbar { 
+    display: none; /* Esconde scrollbar Chrome/Safari */
+}
+
+.menu-categorias-scroll a { 
+    background: var(--cor-card); 
+    color: var(--cor-texto-mutado); 
+    text-decoration: none; 
+    padding: 8px 18px; 
+    border-radius: 20px; 
+    font-size: 0.9rem; 
+    font-weight: 600; 
+    white-space: nowrap; 
+    transition: all 0.2s ease; 
+    border: 1px solid transparent; 
+}
+
+.menu-categorias-scroll a.active { 
+    background: var(--cor-primaria); 
+    color: white; 
+}
+
+/* ==========================================================================
+   4. LISTAGEM DE PRODUTOS E CARDS SIMPLIFICADOS
+   ========================================================================== */
+#produtos-container { 
+    padding: 0 15px; 
+}
+
+.secao-produtos { 
+    scroll-margin-top: 80px; 
+    margin-bottom: 25px; 
+}
+
+.secao-produtos h2 { 
+    font-size: 1.2rem; 
+    font-weight: 700; 
+    margin: 15px 5px; 
+    color: var(--cor-texto); 
+}
+
+.item-cardapio {
+    background: var(--cor-card);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03); /* Sombra bem leve e sutil */
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.item-cardapio:active { 
+    transform: scale(0.98); 
+    background-color: #fcfcfc; 
+}
+
+.item-info { 
+    flex: 1; 
+}
+
+.item-info h3 { 
+    font-size: 1rem; 
+    color: var(--cor-texto); 
+    margin-bottom: 4px; 
+    font-weight: 600; 
+}
+
+.item-info .descricao { 
+    font-size: 0.85rem; 
+    color: var(--cor-texto-mutado); 
+    margin-bottom: 10px; 
+    line-height: 1.3; 
+    display: -webkit-box; 
+    -webkit-line-clamp: 2; /* Limita a descrição em 2 linhas */
+    -webkit-box-orient: vertical; 
+    overflow: hidden; 
+}
+
+.item-info .preco { 
+    font-weight: 700; 
+    color: var(--cor-texto); 
+    font-size: 1.05rem; 
+}
+
+.item-cardapio img { 
+    width: 90px; 
+    height: 90px; 
+    border-radius: 10px; 
+    object-fit: cover; 
+}
+
+/* ==========================================================================
+   5. MODAL DO PRODUTO
+   ========================================================================== */
+.overlay-modal { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0, 0, 0, 0.6); 
+    z-index: 1000; 
+    opacity: 0; 
+    visibility: hidden; 
+    transition: 0.3s ease; 
+}
+
+.overlay-modal.ativo { 
+    opacity: 1; 
+    visibility: visible; 
+}
+
+.modal-produto { 
+    position: fixed; 
+    bottom: -100%; 
+    left: 0; 
+    width: 100%; 
+    height: 90vh; 
+    background: var(--cor-fundo); 
+    z-index: 1001; 
+    border-radius: 20px 20px 0 0; 
+    transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    display: flex; 
+    flex-direction: column; 
+    overflow: hidden; 
+}
+
+.modal-produto.aberto { 
+    bottom: 0; 
+}
+
+.fechar-modal { 
+    position: absolute; 
+    top: 15px; 
+    right: 15px; 
+    background: rgba(255,255,255,0.8); 
+    border: none; 
+    width: 35px; 
+    height: 35px; 
+    border-radius: 50%; 
+    font-size: 1.5rem; 
+    color: var(--cor-texto); 
+    cursor: pointer; 
+    z-index: 10; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+}
+
+.modal-content-scroll { 
+    flex: 1; 
+    overflow-y: auto; 
+    padding-bottom: 20px; 
+}
+
+.modal-content-scroll img { 
+    width: 100%; 
+    height: 220px; 
+    object-fit: cover; 
+}
+
+.modal-header { 
+    background: var(--cor-card); 
+    padding: 20px; 
+    margin-bottom: 10px; 
+}
+
+.modal-header h2 { 
+    font-size: 1.3rem; 
+    margin-bottom: 8px; 
+    font-weight: 700; 
+}
+
+.modal-header p { 
+    font-size: 0.95rem; 
+    color: var(--cor-texto-mutado); 
+    line-height: 1.4; 
+}
+
+.modal-body { 
+    padding: 0; 
+}
+
+/* Seções de Opções dentro do Modal */
+.opcao-secao { 
+    background: var(--cor-card); 
+    padding: 20px; 
+    margin-bottom: 10px; 
+}
+
+.opcao-secao-titulo { 
+    font-weight: 700; 
+    margin-bottom: 15px; 
+    font-size: 1.05rem; 
+}
+
+.opcao-secao select, 
+.opcao-secao input[type="text"] { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid var(--cor-borda); 
+    border-radius: 8px; 
+    background: #fafafa; 
+    font-size: 0.95rem; 
+    outline: none; 
+    transition: border-color 0.2s;
+}
+
+.opcao-secao select:focus, 
+.opcao-secao input[type="text"]:focus { 
+    border-color: var(--cor-primaria);
+}
+
+/* Adicionais dentro do Modal */
+.adicional-item { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 12px 0; 
+    border-bottom: 1px solid var(--cor-borda); 
+}
+
+.adicional-item:last-child { 
+    border-bottom: none; 
+    padding-bottom: 0;
+}
+
+.checkbox-wrapper { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    font-size: 0.95rem; 
+    font-weight: 500; 
+}
+
+.checkbox-wrapper input[type="checkbox"] { 
+    accent-color: var(--cor-primaria); 
+    width: 20px; 
+    height: 20px; 
+}
+
+.adicional-controles { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+}
+
+.adicional-controles button { 
+    width: 32px; 
+    height: 32px; 
+    border-radius: 50%; 
+    border: 1px solid var(--cor-primaria); 
+    background: transparent; 
+    color: var(--cor-primaria); 
+    font-weight: bold; 
+    cursor: pointer; 
+    font-size: 1.1rem; 
+}
+
+.quantidade-adicional { 
+    font-weight: 700; 
+    width: 20px; 
+    text-align: center; 
+}
+
+/* Rodapé do Modal (Botão de adicionar e quantidade final) */
+.modal-footer { 
+    background: var(--cor-card); 
+    padding: 15px 20px; 
+    border-top: 1px solid var(--cor-borda); 
+    display: flex; 
+    gap: 15px; 
+    align-items: center; 
+}
+
+.modal-qtd-controle { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+.modal-qtd-controle button { 
+    width: 35px; 
+    height: 35px; 
+    border-radius: 8px; 
+    border: 1px solid var(--cor-borda); 
+    background: var(--cor-fundo); 
+    font-size: 1.2rem; 
+    cursor: pointer; 
+    color: var(--cor-primaria); 
+}
+
+#modal-qtd { 
+    font-weight: 700; 
+    font-size: 1.1rem; 
+    width: 20px; 
+    text-align: center; 
+}
+
+#btn-modal-adicionar { 
+    flex: 1; 
+    background: var(--cor-primaria); 
+    color: white; 
+    border: none; 
+    padding: 15px; 
+    border-radius: 8px; 
+    font-weight: 700; 
+    font-size: 1rem; 
+    cursor: pointer; 
+    display: flex; 
+    justify-content: space-between; 
+    transition: transform 0.1s ease;
+}
+
+#btn-modal-adicionar:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   6. BARRA FLUTUANTE INFERIOR (BOTTOM CART BAR)
+   ========================================================================== */
+.bottom-cart-bar { 
+    position: fixed; 
+    bottom: 0; 
+    left: 0; 
+    width: 100%; 
+    background: var(--cor-primaria); 
+    color: white; 
+    padding: 16px 24px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    z-index: 900; 
+    cursor: pointer; 
+    transform: translateY(100%); 
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    box-shadow: 0 -4px 12px rgba(229, 57, 53, 0.3); 
+}
+
+.bottom-cart-bar.ativo { 
+    transform: translateY(0); 
+}
+
+.cart-info-bottom { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+.cart-qtd-badge { 
+    background: white; 
+    color: var(--cor-primaria); 
+    width: 28px; 
+    height: 28px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-weight: 800; 
+    font-size: 0.9rem; 
+}
+
+.cart-total-bottom { 
+    font-weight: 700; 
+    font-size: 1.15rem; 
+}
+
+.cart-view-text { 
+    font-weight: 600; 
+    font-size: 0.95rem; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+}
+
+/* ==========================================================================
+   7. CARRINHO (BOTTOM SHEET DA SACOLA)
+   ========================================================================== */
+.overlay-carrinho { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0, 0, 0, 0.65); 
+    z-index: 1000; 
+    opacity: 0; 
+    visibility: hidden; 
+    transition: 0.3s ease; 
+}
+
+.overlay-carrinho.ativo { 
+    opacity: 1; 
+    visibility: visible; 
+}
+
+#carrinho { 
+    position: fixed; 
+    bottom: -100%; 
+    left: 0; 
+    width: 100%; 
+    height: 92vh; 
+    background: var(--cor-fundo); 
+    color: var(--cor-texto); 
+    border-radius: 24px 24px 0 0; 
+    z-index: 1001; 
+    padding: 20px 20px 100px; 
+    overflow-y: auto; 
+    transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+#carrinho.aberto { 
+    bottom: 0; 
+}
+
+/* Ajuste do Carrinho para Desktop/Tablets maiores */
+@media (min-width: 768px) {
+    #carrinho {
+        width: 420px;
+        height: 100vh;
+        bottom: 0;
+        right: -100%;
+        left: auto;
+        border-radius: 24px 0 0 24px;
+        transition: right 0.3s ease;
+        padding-bottom: 40px;
+    }
+    #carrinho.aberto {
+        right: 0;
+        bottom: 0;
+    }
+}
+
+.header-carrinho { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding-bottom: 15px; 
+    border-bottom: 2px solid var(--cor-borda); 
+    position: sticky; 
+    top: -20px; 
+    background: var(--cor-fundo); 
+    z-index: 10; 
+    padding-top: 10px; 
+}
+
+.header-carrinho h3 { 
+    font-size: 1.3rem; 
+    font-weight: 800; 
+}
+
+.btn-fechar-carrinho { 
+    background: none; 
+    border: none; 
+    font-size: 2rem; 
+    color: var(--cor-texto-mutado); 
+    cursor: pointer; 
+}
+
+/* Lista de Itens dentro do Carrinho */
+#lista-carrinho { 
+    list-style: none; 
+    margin-bottom: 25px; 
+    background: var(--cor-card); 
+    border-radius: 12px; 
+    padding: 0 15px; 
+    border: 1px solid var(--cor-borda); 
+}
+
+#lista-carrinho li { 
+    border-bottom: 1px solid var(--cor-borda); 
+    padding: 18px 0; 
+}
+
+#lista-carrinho li:last-child { 
+    border-bottom: none; 
+}
+
+.nome-produto { 
+    font-weight: 700; 
+    font-size: 1rem; 
+    display: block; 
+    margin-bottom: 6px; 
+}
+
+.item-detalhes-carrinho { 
+    font-size: 0.85rem; 
+    color: var(--cor-texto-mutado); 
+    display: block; 
+    margin-bottom: 3px; 
+}
+
+.preco-produto { 
+    font-weight: 700; 
+    margin-top: 8px; 
+    display: block; 
+    font-size: 1.05rem; 
+}
+
+.quantidade-controle { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    margin-top: 12px; 
+}
+
+.quantidade-controle button { 
+    width: 32px; 
+    height: 32px; 
+    border-radius: 8px; 
+    border: 1px solid var(--cor-borda); 
+    background: var(--cor-fundo); 
+    font-weight: bold; 
+    font-size: 1.1rem; 
+    cursor: pointer; 
+}
+
+.remover-btn { 
+    margin-left: auto; 
+    color: var(--cor-primaria) !important; 
+    border-color: #ffe3e3 !important; 
+    background: #fff5f5 !important; 
+}
+
+/* ==========================================================================
+   8. FORMULÁRIO DE CHECKOUT
+   ========================================================================== */
+.dados-entrega-form { 
+    background: var(--cor-card); 
+    padding: 20px; 
+    border-radius: 12px; 
+    border: 1px solid var(--cor-borda); 
+    margin-bottom: 20px; 
+}
+
+.dados-entrega-form h3 { 
+    font-size: 1.15rem; 
+    font-weight: 700; 
+    margin-bottom: 15px; 
+    border-bottom: 1px solid var(--cor-borda); 
+    padding-bottom: 10px; 
+}
+
+.grupo-form { 
+    margin-bottom: 15px; 
+}
+
+.grupo-form label { 
+    display: block; 
+    font-size: 0.85rem; 
+    font-weight: 600; 
+    margin-bottom: 6px; 
+}
+
+.grupo-form input, 
+.grupo-form select, 
+.grupo-form textarea { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid var(--cor-borda); 
+    border-radius: 8px; 
+    background: #fafafa; 
+    font-size: 0.95rem; 
+    outline: none; 
+    transition: border-color 0.2s;
+}
+
+.grupo-form input:focus, 
+.grupo-form select:focus, 
+.grupo-form textarea:focus {
+    border-color: var(--cor-primaria);
+}
+
+.retirada-box { 
+    background: #f4faff; 
+    border: 1px solid #d4ebff; 
+    padding: 15px; 
+    border-radius: 8px; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    margin-bottom: 20px; 
+    font-weight: 600; 
+    color: #0056b3; 
+}
+
+.campo-desabilitado { 
+    opacity: 0.4; 
+    pointer-events: none; 
+}
+
+/* ==========================================================================
+   9. RESUMO DOS VALORES NO CARRINHO
+   ========================================================================== */
+.resumo-valores { 
+    background: var(--cor-card); 
+    padding: 20px; 
+    border-radius: 12px; 
+    margin-bottom: 20px; 
+    border: 1px solid var(--cor-borda); 
+}
+
+.resumo-valores p { 
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 10px; 
+    font-size: 0.95rem; 
+    color: var(--cor-texto-mutado); 
+    font-weight: 500; 
+}
+
+.resumo-valores .total-destaque { 
+    font-size: 1.25rem; 
+    font-weight: 800; 
+    color: var(--cor-texto); 
+    border-top: 1px dashed var(--cor-borda); 
+    padding-top: 15px; 
+    margin-top: 5px; 
+}
+
+/* ==========================================================================
+   10. BOTÕES DE AÇÃO FINAIS
+   ========================================================================== */
+.acoes-carrinho {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-acao { 
+    display: block; 
+    width: 100%; 
+    text-align: center; 
+    padding: 16px; 
+    border-radius: 10px; 
+    font-weight: 700; 
+    font-size: 1.05rem; 
+    text-decoration: none; 
+    border: none; 
+    cursor: pointer; 
+    transition: transform 0.1s ease;
+}
+
+.btn-acao:active {
+    transform: scale(0.98);
+}
+
+.btn-principal { 
+    background: var(--cor-primaria); 
+    color: white; 
+}
+
+.btn-secundario { 
+    background: var(--cor-card); 
+    color: var(--cor-texto); 
+    border: 1px solid #dcdcdc; 
+}
+
+.btn-pix { 
+    background: var(--cor-pix); 
+    color: white; 
+}
+
+/* ==========================================================================
+   11. ELEMENTOS FLUTUANTES E FOOTER
+   ========================================================================== */
+.whatsapp-float { 
+    position: fixed; 
+    right: 20px; 
+    bottom: 90px; 
+    width: 55px; 
+    height: 55px; 
+    background: var(--cor-whatsapp); 
+    color: white; 
+    border-radius: 50%; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    font-size: 28px; 
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4); 
+    z-index: 800; 
+    text-decoration: none; 
+    transition: transform 0.2s ease;
+}
+
+.whatsapp-float:active {
+    transform: scale(0.9);
+}
+
+.site-footer { 
+    text-align: center; 
+    padding: 40px 20px; 
+    color: var(--cor-texto-mutado); 
+    font-size: 0.9rem; 
+}

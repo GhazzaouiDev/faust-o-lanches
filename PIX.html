@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagar com PIX - Faustão Lanches</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background-color: #1A1A1A; /* Fundo escuro */
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #2A2A2A; /* Fundo do container cinza escuro */
+            padding: 25px 30px 30px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            border: 1px solid #FFD700; /* Borda amarela */
+            max-width: 420px;
+            width: 100%;
+        }
+        h1 {
+            color: #FFD700; /* Título amarelo */
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        .valor-pedido-wrapper {
+            margin-bottom: 20px;
+        }
+        .valor-pedido-label {
+            font-size: 1rem;
+            color: #C0C0C0; /* Label cinza claro */
+            display: block;
+            margin-bottom: 5px;
+        }
+        .valor-pedido {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FFFFFF;
+            background-color: #008A00; /* Verde do PIX */
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            border: 1px solid #006400;
+        }
+        p.instrucao-scan {
+            font-size: 1rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            color: #C0C0C0; /* Instrução cinza claro */
+        }
+        .qr-code-img {
+            max-width: 250px;
+            width: 80%;
+            height: auto;
+            border: 3px solid #FFD700; /* Borda amarela */
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background-color: white;
+        }
+        .pix-email-label {
+            font-size: 1rem;
+            margin-top: 20px;
+            margin-bottom: 5px;
+            color: #C0C0C0; /* Label cinza claro */
+        }
+        .pix-email {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #FFD700; /* Chave PIX amarela */
+            background-color: #3A3A3A; /* Fundo cinza médio */
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 0;
+            word-break: break-all;
+            margin-bottom: 25px;
+        }
+        .instructions {
+            font-size: 0.9rem;
+            color: #C0C0C0; /* Instruções cinza claro */
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .alerta-whatsapp {
+            background-color: #FFD700; /* Alerta amarelo */
+            color: #1A1A1A; /* Texto preto */
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 2px solid #E5C100; /* Borda amarelo mais escuro */
+            box-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+        .alerta-whatsapp i {
+            margin-right: 8px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 15px;
+            padding: 15px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .btn-whatsapp:hover {
+            background-color: #1DA851;
+        }
+        .btn-whatsapp i {
+            margin-right: 10px;
+        }
+
+        .btn-voltar {
+            background-color: #CC0000; /* Botão voltar vermelho */
+            color: white;
+        }
+        .btn-voltar:hover {
+            background-color: #A30000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pague com PIX</h1>
+        
+        <div id="valor-pedido-container" class="valor-pedido-wrapper">
+             <!-- O valor do pedido será inserido aqui pelo JavaScript -->
+        </div> 
+
+        <div class="alerta-whatsapp">
+            <i class="fas fa-exclamation-triangle"></i>
+            Não se esqueça de nos enviar seu pedido e o comprovante de pagamento no WhatsApp!
+        </div>
+
+        <a href="#" id="btn-enviar-whatsapp" class="btn btn-whatsapp" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i>Enviar Pedido para o WhatsApp
+        </a>
+
+        <p class="instrucao-scan">Escaneie o QR Code abaixo com o aplicativo do seu banco:</p>
+        <!-- SUBSTITUA PELO SEU QR CODE REAL -->
+        <img src="https://placehold.co/250x250/FFFFFF/1a1a1a?text=SEU+QR+CODE+AQUI" alt="QR Code PIX" class="qr-code-img" id="qrCodePixImage">
+        
+        <p class="pix-email-label">Ou utilize a chave PIX (E-mail):</p>
+        <!-- SUBSTITUA PELO SEU E-MAIL PIX REAL -->
+        <div class="pix-email" id="pixEmail">sua-chave-pix@faustaolanches.com</div>
+        
+        <p class="instructions">Após o pagamento e envio do comprovante e do pedido no whatsapp, você pode fechar esta janela.</p>
+        
+        <button class="btn btn-voltar" onclick="window.close(); try{window.opener.focus();}catch(e){console.warn('Não foi possível focar na aba anterior.')}">Fechar Janela</button>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const valor = urlParams.get('valor'); 
+            const mensagemParam = urlParams.get('mensagem'); // Recebe o texto da mensagem já codificado
+            const valorPedidoContainer = document.getElementById('valor-pedido-container');
+            const btnEnviarWhatsapp = document.getElementById('btn-enviar-whatsapp');
+            // ATENÇÃO: SUBSTITUA ESTE NÚMERO PELO NÚMERO REAL DO WHATSAPP PARA RECEBIMENTO DE COMPROVANTES
+            const SEU_NUMERO_WHATSAPP_PIX_PAGE = '5524998706460'; 
+
+            if (valor && valorPedidoContainer) {
+                const valorFormatado = parseFloat(valor).toFixed(2).replace('.', ',');
+                const pValorLabel = document.createElement('span');
+                pValorLabel.className = 'valor-pedido-label';
+                pValorLabel.textContent = 'Valor Total do Pedido:';
+                
+                const pValorDisplay = document.createElement('span');
+                pValorDisplay.className = 'valor-pedido';
+                pValorDisplay.textContent = `R$ ${valorFormatado}`;
+                
+                valorPedidoContainer.appendChild(pValorLabel);
+                valorPedidoContainer.appendChild(pValorDisplay);
+            } else if (valorPedidoContainer) {
+                console.warn('Parâmetro "valor" não encontrado na URL.');
+            }
+
+            if (mensagemParam && btnEnviarWhatsapp) {
+                // A mensagemParam já vem codificada pela página principal
+                // então pode ser usada diretamente no parâmetro 'text' do link wa.me
+                btnEnviarWhatsapp.href = `https://wa.me/${SEU_NUMERO_WHATSAPP_PIX_PAGE}?text=${mensagemParam + '%0A%0A*Comprovante de pagamento PIX em anexo.*'}`; // Adiciona nota para comprovante
+            } else if(btnEnviarWhatsapp) {
+                console.warn('Parâmetro "mensagem" não encontrado na URL. O botão de WhatsApp pode não funcionar como esperado.');
+                btnEnviarWhatsapp.style.display = 'none'; 
+            }
+
+            // ATENÇÃO: SUBSTITUA ESTA CHAVE PIX PELA CHAVE REAL DO FAUSTÃO LANCHES
+            document.getElementById('pixEmail').textContent = 'sua-chave-pix@faustaolanches.com'; // Exemplo, altere para a chave real
+
+            // ATENÇÃO: SUBSTITUA ESTA IMAGEM DO QR CODE PELO SEU QR CODE REAL
+            // Você pode gerar um QR Code de um texto (chave Pix) ou de uma URL de pagamento.
+            // Ex: https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=COLE_AQUI_SEU_CODIGO_PIX_COPIA_E_COLA
+            document.getElementById('qrCodePixImage').src = 'https://placehold.co/250x250/FFFFFF/1a1a1a?text=SEU+QR+CODE+AQUI';
+        });
+    </script>
+</body>
+</html>
